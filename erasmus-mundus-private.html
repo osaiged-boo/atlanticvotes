@@ -53,6 +53,19 @@ a{color:var(--org2)} button{font:inherit;cursor:pointer}
 .chip:hover{border-color:var(--org);color:var(--org2)}
 .terms{margin:22px auto 0;font-size:14px;color:var(--muted);max-width:640px}
 .terms b{color:var(--ink)}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:26px auto 0;max-width:860px;text-align:center}
+@media(min-width:760px){.stat-grid{grid-template-columns:repeat(4,1fr);gap:12px}}
+.stat-tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 12px 16px;position:relative;overflow:hidden;animation:tileIn .7s cubic-bezier(.22,.8,.32,1) both;transition:border-color .2s}
+.stat-tile:nth-child(2){animation-delay:.08s}
+.stat-tile:nth-child(3){animation-delay:.16s}
+.stat-tile:nth-child(4){animation-delay:.24s}
+.stat-tile::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:36px;height:3px;background:var(--org);border-radius:0 0 999px 999px}
+.stat-tile:hover{border-color:#45454D}
+@keyframes tileIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.stat-num{font-family:"Bricolage Grotesque",sans-serif;font-size:32px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(min-width:760px){.stat-num{font-size:36px}}
+.stat-num .cur{color:var(--org)}
+.stat-label{margin-top:9px;font-size:13px;line-height:1.4;color:var(--muted);font-weight:700}
 .stepper{display:flex;flex-wrap:wrap;gap:8px 4px;margin-top:30px;align-items:center;justify-content:center}
 .sp{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#71717A}
 .sp .dot{width:26px;height:26px;border-radius:50%;border:1px solid #3A3A40;display:grid;place-items:center;font-size:13px;background:var(--surface2);color:var(--muted);flex:0 0 26px}
@@ -139,7 +152,7 @@ a{color:var(--org2)} button{font:inherit;cursor:pointer}
 footer{margin-top:44px;font-size:13px;color:#71717A;border-top:1px solid var(--line);padding-top:16px}
 footer p{margin:0 0 8px}
 .hidden{display:none}
-@media(prefers-reduced-motion:reduce){.orb{animation:none}.shimmer{animation:none;color:var(--muted)}.skel{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.orb{animation:none}.shimmer{animation:none;color:var(--muted)}.skel{animation:none}.stat-tile{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -169,6 +182,24 @@ footer p{margin:0 0 8px}
       <button type="button" class="chip" data-q="law">law</button>
     </div>
     <p class="terms">Scholarship: <b>€1,400 / month</b> for up to <b>24 months</b> (€33,600 for a 2-year master) • <b>tuition covered</b> for scholarship holders • courses run 1–2 years (60–120 ECTS). Some listed programmes may no longer offer scholarships — always check the official programme site.</p>
+    <div class="stat-grid" role="list" aria-label="Scholarship and catalogue highlights">
+      <div class="stat-tile" role="listitem">
+        <div class="stat-num"><span class="cur">€</span><span class="count-up" data-target="1400" data-format="comma">1,400</span></div>
+        <div class="stat-label">per month stipend</div>
+      </div>
+      <div class="stat-tile" role="listitem">
+        <div class="stat-num"><span class="cur">€</span><span class="count-up" data-target="33600" data-format="comma">33,600</span></div>
+        <div class="stat-label">total over 24 months</div>
+      </div>
+      <div class="stat-tile" role="listitem">
+        <div class="stat-num"><span class="count-up" data-target="189">189</span></div>
+        <div class="stat-label">programmes in the catalogue</div>
+      </div>
+      <div class="stat-tile" role="listitem">
+        <div class="stat-num"><span class="count-up" data-target="177">177</span></div>
+        <div class="stat-label">with verified countries &amp; schools</div>
+      </div>
+    </div>
     <nav class="stepper hidden" id="stepper" aria-label="Your progress through the steps">
       <div class="sp active" data-sp="1"><span class="dot">1</span>Search</div><div class="sp-line" aria-hidden="true"></div>
       <div class="sp" data-sp="2"><span class="dot">2</span>Country</div><div class="sp-line" aria-hidden="true"></div>
@@ -712,6 +743,41 @@ document.getElementById('chipRow').querySelectorAll('.chip').forEach(function(ch
     searchInput.focus();
   });
 });
+/* Animated stat tiles (Rare UI: counter): the HTML already carries the final
+   values, so the tiles read correctly with no JS and never sit on €0 in the
+   markup. On load — once only — each number counts up to its final value.
+   Values are only written inside animation frames, and reduced-motion
+   visitors keep the static final values. */
+(function animateStatTiles(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !window.requestAnimationFrame) return;
+  var nums = document.querySelectorAll('.count-up');
+  if(!nums.length) return;
+  var DURATION = 1200;
+  function fmt(el, v){
+    var n = Math.round(v);
+    return el.getAttribute('data-format') === 'comma'
+      ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+      : String(n);
+  }
+  nums.forEach(function(el, i){
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    if(isNaN(target)) return;
+    var delay = i * 90;
+    var start = null;
+    function tick(now){
+      if(start === null) start = now;
+      var elapsed = now - start - delay;
+      if(elapsed < 0){ window.requestAnimationFrame(tick); return; }
+      var p = Math.min(elapsed / DURATION, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(el, target * eased);
+      if(p < 1){ window.requestAnimationFrame(tick); }
+      else { el.textContent = fmt(el, target); }
+    }
+    window.requestAnimationFrame(tick);
+  });
+})();
 setStep(1);
 </script>
 </body>
