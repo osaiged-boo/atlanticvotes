@@ -186,6 +186,22 @@
   .submit-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
   .submit-actions .btn{flex:1;min-width:180px;text-align:center}
   #submitBtn:disabled{opacity:.6;cursor:wait}
+
+  /* ---------- Pitch output ---------- */
+  .po-block{margin-top:18px}
+  .po-block:first-child{margin-top:6px}
+  .po-block h3{font-size:16px;margin:0 0 8px}
+  .po-note{background:var(--bg);border:1.5px solid var(--green);border-radius:10px;padding:13px 15px;font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+  .po-rows{display:flex;flex-direction:column}
+  .po-row{display:grid;grid-template-columns:170px 1fr;gap:10px;font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+  @media (max-width:560px){.po-row{grid-template-columns:1fr;gap:1px;padding:8px 0}}
+  .po-row b{font-weight:600}
+  .po-row span{color:var(--ink-2)}
+  .po-flags{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .po-flags li{font-size:14.5px}
+  .po-flags li.good{color:var(--green-deep)}
+  .po-flags li.warn{color:var(--amber-ink)}
+
   footer{max-width:1120px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:13px}
 </style>
 </head>
@@ -279,11 +295,12 @@
         <select id="mainGenre">
           <option value="">Select the closest fit…</option>
           <option>Afrobeats</option><option>Afropop</option><option>Alternative</option><option>Amapiano</option>
-          <option>Blues</option><option>Classical</option><option>Country</option><option>Electronic / Dance</option>
-          <option>Folk</option><option>Gospel / Christian</option><option>Hip-Hop / Rap</option><option>Indie</option>
-          <option>Jazz</option><option>K-Pop</option><option>Latin</option><option>Metal</option>
-          <option>Pop</option><option>Punk</option><option>R&amp;B / Soul</option><option>Reggae / Dancehall</option>
-          <option>Rock</option><option>World / Traditional</option><option>Other</option>
+          <option>Blues</option><option>Christian</option><option>Classical</option><option>Country</option>
+          <option>Dance</option><option>Electronic</option><option>Folk</option><option>Gospel</option>
+          <option>Hip-Hop</option><option>Indie</option><option>Jazz</option><option>K-Pop</option>
+          <option>Latin</option><option>Metal</option><option>Pop</option><option>Punk</option>
+          <option>R&amp;B</option><option>Reggae</option><option>Dancehall</option><option>Rock</option>
+          <option>Soul</option><option>World</option><option>Other</option>
         </select>
       </div>
 
@@ -291,6 +308,7 @@
         <div class="cg-head"><label>Subgenres</label><span class="cg-count">0 / 3 selected</span></div>
         <div class="chips"></div>
         <div class="chip-add"><input type="text" placeholder="Add your own…" aria-label="Add your own subgenre" /><button type="button">Add</button></div>
+        <p class="hint" id="subHint" style="font-size:13px;color:var(--muted);margin:8px 0 0">Pick a main genre first — Spotify's subgenres depend on it.</p>
       </div>
 
       <div class="chip-group" data-chips="moods" data-max="2">
@@ -309,7 +327,13 @@
         <div class="cg-head"><label>Music cultures &amp; language</label><span class="cg-count">0 / 3 selected</span></div>
         <div class="chips"></div>
         <div class="chip-add"><input type="text" placeholder="Add a culture or language…" aria-label="Add a culture or language" /><button type="button">Add</button></div>
-        <p class="hint" style="font-size:13px;color:var(--muted);margin:8px 0 0">Include the language of the lyrics, e.g. "English lyrics".</p>
+        <p class="hint" style="font-size:13px;color:var(--muted);margin:8px 0 0">Covers language, culture and where the music comes from. Language goes in the field below.</p>
+      </div>
+
+      <div class="field">
+        <label for="langLyrics">Language of the lyrics</label>
+        <input type="text" id="langLyrics" placeholder="e.g. English, Yoruba, English + Pidgin" autocomplete="off" />
+        <p class="hint">Spotify asks this separately from music culture.</p>
       </div>
 
       <div class="chip-group" data-chips="instruments" data-max="99">
@@ -423,11 +447,24 @@
       <ul class="checks" id="checkList"></ul>
       <div class="submit-actions">
         <button type="button" class="btn primary" id="submitBtn">Submit my answers</button>
+        <button type="button" class="btn dark" id="pitchBtn">See my Spotify-ready pitch</button>
         <button type="button" class="btn ghost" id="emailBtn">Copy the pitch sheet instead</button>
       </div>
       <div id="submitWarn" role="alert"></div>
       <div id="submitDone" role="status"></div>
       <p class="hint" style="font-size:13px;color:var(--muted);margin:12px 0 0">If Submit ever fails on your connection, the same questions are in the <a href="https://docs.google.com/forms/d/e/1FAIpQLScpHvppbxOEV5aouhqrnp99TyCC-0UmiLCnJr-fyf93Okk7iA/viewform" target="_blank" rel="noopener">Google Form</a> — answers there land in the same responses.</p>
+    </section>
+
+    <!-- PITCH OUTPUT -->
+    <section class="card" id="pitchOutCard" style="display:none">
+      <div class="step-head">
+        <div class="step-num" style="background:var(--green);color:#07130a">✓</div>
+        <div>
+          <h2>Your Spotify-ready pitch</h2>
+          <p>Copy the note into Spotify for Artists, then work down the field list. Built from your answers above — it updates as you edit them.</p>
+        </div>
+      </div>
+      <div id="pitchOut"></div>
     </section>
 
   </main>
@@ -457,14 +494,32 @@
   var $ = function(id){ return document.getElementById(id); };
   var on = function(el, ev, fn){ if(el) el.addEventListener(ev, fn); };
 
-  /* ---------- Chip groups ---------- */
+  /* ---------- Chip groups ----------
+     Lists match Spotify's own pitch form (artists.spotify.com, 2018 launch post;
+     reproduced in Nectar's pitch form): moods 8, styles 7, cultures 14,
+     instruments 35. Limits: subgenres ≤3, moods ≤2, styles ≤2, cultures ≤3,
+     instruments unlimited. Subgenres depend on the main genre — see
+     SUBGENRES_BY_GENRE below. */
   var CHIP_DATA = {
-    subgenres: ["Alt-R&B","Neo-Soul","Afro-Soul","Bedroom Pop","Dark Pop","Indie Folk","Alt-Pop","Dream Pop","Hyperpop","Lo-Fi","Drill","Boom Bap","Trap","Grime","House","Techno","Amapiano","Highlife","Dancehall","Shoegaze","Alt-Rock","Americana","Singer-Songwriter","Synthwave","Emo","Psychedelic","Jazz Rap","UK Garage"],
-    moods: ["Late-night","Confident","Melancholic","Chill","Energetic","Euphoric","Romantic","Nostalgic","Happy","Empowering","Dark","Peaceful","Hopeful","Sensual","Angsty","Focused","Bittersweet","Defiant"],
-    styles: ["Anthemic","Stripped-back","Acoustic","Cinematic","Groovy","Ethereal","Raw / live feel","Polished pop","Lo-fi","Orchestral","Minimal","Danceable","Storytelling","Experimental","Call-and-response","Falsetto-led"],
-    cultures: ["Nigerian","Ghanaian","South African","Caribbean","African American","Latin American","South Asian","East Asian","Middle Eastern","Francophone","Lusophone","English lyrics","Pidgin English","Yoruba lyrics","Spanish lyrics","Recorded in West Africa","Recorded in the UK","Recorded in Canada","Recorded in the US"],
-    instruments: ["Piano","Acoustic guitar","Electric guitar","Bass guitar","Live drums","808s / drum machine","Analog synths","Live strings","Horns / brass","Saxophone","Violin","Choir / layered vocals","Ukulele","Djembe / hand percussion","Log drum","Talking drum","Banjo","Pedal steel","Organ","Samples"]
+    moods: ["Chill","Energetic","Happy","Fierce","Meditative","Romantic","Sad","Sexy","None of these"],
+    styles: ["Acoustic","Ballad","Beats","Christmas","Experimental","Holiday","Traditional","None of these"],
+    cultures: ["African","Arabic","Asian","Buddhist","Caribbean","Celtic","Christian","Hindu","Indigenous","Islamic","Judaic","Latin","Sikh","South Asian","None of these"],
+    instruments: ["Accordion","Acoustic Guitar","Banjo","Bass Guitar","Buzuq","Cello","Clarinet","Djembe","Drum Kit","Electric Guitar","Erhu","Flute","Harmonica","Harp","Kora","Mandolin","Mbira","Oboe","Organ","Oud","Pedal Steel Guitar","Piano","Samples","Sanxian","Sarod","Saxophone","Sitar","Steel Drum","Synthesizer","Tabla","Trombone","Trumpet","Ukulele","Violin","Xylophone"]
   };
+  /* Subgenre options Spotify shows for each main genre, from distributor
+     reproductions of the pitch form (Nectar; Dynamoi). Genres without a
+     verified list get the add-your-own box only — never invented options. */
+  var SUBGENRES_BY_GENRE = {
+    "Hip-Hop": ["Alternative Hip-Hop","Cloud Rap","Digital Maskandi","Grime","Motswako","Pop Urbaine","Southern Rap","Trap"],
+    "R&B": ["Alternative R&B","Neo-Soul","Contemporary R&B","Afro-Soul","Trap Soul","Classic Soul","Indie Soul","Pop-R&B"],
+    "Christian": ["Contemporary Christian","Faith","Gospel","Hymns","Liturgical","Positive Country","Southern Gospel","Traditional Gospel","Worship"],
+    "Gospel": ["Contemporary Christian","Faith","Gospel","Hymns","Liturgical","Positive Country","Southern Gospel","Traditional Gospel","Worship"],
+    "Pop": ["Dream Pop","Synth Pop","Art Pop"],
+    "Rock": ["Indie Rock","Garage Rock","Post-Punk"],
+    "Electronic": ["House","Techno","Ambient Electronic"]
+  };
+  var customSubgenres = [];
+  var chipGroups = {};
   var chipState = {};
   document.querySelectorAll("[data-chips]").forEach(function(group){
     var key = group.getAttribute("data-chips");
@@ -477,6 +532,11 @@
       else { countEl.textContent = chipState[key].length + " / " + max + " selected"; }
       countEl.classList.toggle("full", chipState[key].length >= max && max < 99);
     }
+    function clearChipVisual(label){
+      chipsEl.querySelectorAll(".chip").forEach(function(c){
+        if(c.textContent === label){ c.classList.remove("on"); c.setAttribute("aria-pressed","false"); }
+      });
+    }
     function makeChip(label, isCustom){
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip" + (isCustom ? " custom" : ""); b.textContent = label;
@@ -485,6 +545,16 @@
         var idx = chipState[key].indexOf(label);
         if(idx >= 0){ chipState[key].splice(idx,1); b.classList.remove("on"); b.setAttribute("aria-pressed","false"); }
         else {
+          /* "None of these" is exclusive in Spotify's form: picking it clears
+             the rest, and picking anything else clears it. */
+          if(label === "None of these"){
+            chipState[key].slice().forEach(function(other){
+              if(other !== label){ chipState[key].splice(chipState[key].indexOf(other), 1); clearChipVisual(other); }
+            });
+          } else if(chipState[key].indexOf("None of these") >= 0){
+            chipState[key].splice(chipState[key].indexOf("None of these"), 1);
+            clearChipVisual("None of these");
+          }
           if(chipState[key].length >= max){
             group.classList.remove("shake"); void group.offsetWidth; group.classList.add("shake");
             countEl.textContent = "Max " + max + " — remove one first";
@@ -498,7 +568,9 @@
       chipsEl.appendChild(b);
       return b;
     }
-    (CHIP_DATA[key] || []).forEach(function(label){ makeChip(label, false); });
+    chipGroups[key] = { group: group, chipsEl: chipsEl, countEl: countEl, max: max, makeChip: makeChip, renderCount: renderCount };
+    /* Subgenres render from SUBGENRES_BY_GENRE once a main genre is picked. */
+    if(key !== "subgenres"){ (CHIP_DATA[key] || []).forEach(function(label){ makeChip(label, false); }); }
     var addInput = group.querySelector(".chip-add input");
     var addBtn = group.querySelector(".chip-add button");
     function addCustom(){
@@ -510,6 +582,7 @@
         countEl.textContent = "Max " + max + " — remove one first"; countEl.classList.add("full");
         return;
       }
+      if(key === "subgenres"){ customSubgenres.push(v); chipState[key].push(v); addInput.value = ""; renderSubgenres(); refresh(); return; }
       var chip = makeChip(v, true);
       chipState[key].push(v); chip.classList.add("on"); chip.setAttribute("aria-pressed","true");
       addInput.value = ""; renderCount(); refresh();
@@ -518,6 +591,31 @@
     on(addInput, "keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); addCustom(); } });
     renderCount();
   });
+
+  /* ---------- Subgenres follow the main genre ---------- */
+  function renderSubgenres(){
+    var g = chipGroups.subgenres; if(!g) return;
+    var genre = val("mainGenre");
+    var list = SUBGENRES_BY_GENRE[genre] || [];
+    chipState.subgenres = chipState.subgenres.filter(function(s){ return list.indexOf(s) >= 0 || customSubgenres.indexOf(s) >= 0 || s === "None of these"; });
+    g.chipsEl.innerHTML = "";
+    list.concat(["None of these"]).forEach(function(label){
+      var c = g.makeChip(label, false);
+      if(chipState.subgenres.indexOf(label) >= 0){ c.classList.add("on"); c.setAttribute("aria-pressed","true"); }
+    });
+    customSubgenres.forEach(function(label){
+      var c = g.makeChip(label, true);
+      if(chipState.subgenres.indexOf(label) >= 0){ c.classList.add("on"); c.setAttribute("aria-pressed","true"); }
+    });
+    g.renderCount();
+    var hint = $("subHint");
+    if(hint){
+      hint.textContent = !genre ? "Pick a main genre first — Spotify's subgenres depend on it."
+        : list.length ? "Spotify's subgenres for " + genre + " — pick up to 3, or add your own."
+        : "Spotify's subgenres for " + genre + " aren't listed here — type the ones Spotify shows for it (up to 3).";
+    }
+  }
+  on($("mainGenre"), "change", function(){ renderSubgenres(); refresh(); });
 
   /* ---------- Pill groups ---------- */
   var pillState = {};
@@ -571,16 +669,19 @@
     noteEdited = false; $("editedFlag").style.display = "none";
     noteEl.value = buildNote(); updateNote(true); refresh();
   });
-  function tightenNote(){
-    var t = noteEl.value;
-    if(t.length <= 500) return;
+  function tightenText(t){
+    if(t.length <= 500) return t;
     t = t.replace(/\s+/g, " ").replace(/\b(very|really|just|actually|amazing|incredible|unique|powerful)\s+/gi, "");
     if(t.length > 500){
       var cut = t.slice(0, 500);
       var lastEnd = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
       t = lastEnd > 200 ? cut.slice(0, lastEnd + 1) : cut.replace(/\s+\S*$/, "") + "…";
     }
-    noteEl.value = t.trim(); updateNote(false);
+    return t.trim();
+  }
+  function tightenNote(){
+    var t = tightenText(noteEl.value);
+    if(t !== noteEl.value){ noteEl.value = t; updateNote(false); }
   }
   on($("tightenBtn"), "click", tightenNote);
 
@@ -668,7 +769,8 @@
     lines.push("Subgenres (max 3): " + list(chipState.subgenres));
     lines.push("Moods (max 2): " + list(chipState.moods));
     lines.push("Song styles (max 2): " + list(chipState.styles));
-    lines.push("Music cultures & language (max 3): " + list(chipState.cultures));
+    lines.push("Music cultures (max 3): " + list(chipState.cultures));
+    lines.push("Language of lyrics: " + (val("langLyrics") || "—"));
     lines.push("Instruments: " + list(chipState.instruments));
     lines.push("");
     lines.push("RECORDING");
@@ -699,7 +801,7 @@
       { ok: !!val("mainGenre"), label: "Main genre chosen" },
       { ok: chipState.subgenres.length >= 1, label: "At least one subgenre picked" },
       { ok: chipState.moods.length >= 1 && chipState.styles.length >= 1, label: "At least one mood and one song style picked" },
-      { ok: chipState.cultures.length >= 1, label: "Music culture / language picked" },
+      { ok: chipState.cultures.length >= 1 || !!val("langLyrics"), label: "Music culture / language picked" },
       { ok: !!(val("bSound") && val("bStory")), label: "Sound and story written (Step 5, questions 1 and 3)" },
       { ok: note.length > 0 && note.length <= 500, label: note.length > 500 ? "Pitch note is over 500 characters — Submit will tighten it" : "Pitch note written and within 500 characters" },
       { ok: !!val("bFans") || /fans of/i.test(note), label: "Similar artists named (\"for fans of…\")" },
@@ -729,7 +831,7 @@
     if(chipState.subgenres.length < 1) miss.push("at least one subgenre (Step 3)");
     if(chipState.moods.length < 1) miss.push("at least one mood (Step 3)");
     if(chipState.styles.length < 1) miss.push("at least one song style (Step 3)");
-    if(chipState.cultures.length < 1) miss.push("music culture / language (Step 3)");
+    if(chipState.cultures.length < 1 && !val("langLyrics")) miss.push("music culture / language (Step 3)");
     if(!val("bSound")) miss.push("what the song sounds like (Step 5, question 1)");
     if(!val("bStory")) miss.push("the song's story (Step 5, question 3)");
     if(!val("bFans")) miss.push("similar artists (Step 5, question 2)");
@@ -758,6 +860,76 @@
     }
     return true;
   }
+  /* ---------- Spotify-ready pitch output ----------
+     Built client-side from the answers above. The note is the tightened
+     ≤500-character text; the field list is exactly what Spotify for Artists
+     asks for (Music → Upcoming → Pitch a song). */
+  function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function spotifyRecording(){
+    return {
+      cover: pillState.recKind === "Cover" ? "Yes" : "No",
+      remix: pillState.recKind === "Remix" ? "Yes" : "No",
+      instr: pillState.recKind === "Instrumental" ? "Yes" : "No",
+      rec: pillState.recSetting === "Live recording" ? "Live" : (pillState.recSetting === "Studio recording" ? "Studio" : "—")
+    };
+  }
+  function pitchFlags(note, daysTo){
+    var flags = [];
+    flags.push({ok: note.length >= 250, text: note.length >= 250 ? "Pitch note is " + note.length + " characters — good use of the 500" : "Pitch note is only " + note.length + " characters — editors read this first, use more of the 500"});
+    flags.push({ok: !!val("bFans"), text: val("bFans") ? "Similar artists named" : "No similar artists — name 1–2 acts it genuinely sounds like"});
+    flags.push({ok: !!val("bPromo"), text: val("bPromo") ? "Release plans included" : "No release plans — add a video, radio, shows or real numbers"});
+    flags.push({ok: chipState.instruments.length >= 1, text: chipState.instruments.length ? "Instruments tagged" : "No instruments tagged — pick what's actually audible"});
+    flags.push({ok: chipState.cultures.length >= 1 || !!val("langLyrics"), text: (chipState.cultures.length || val("langLyrics")) ? "Culture / language tagged" : "No culture or language tagged"});
+    if(daysTo !== null){
+      flags.push({ok: daysTo >= 14, text: daysTo >= 14 ? "Pitching " + daysTo + " days out — good timing" : (daysTo >= 7 ? "Only " + daysTo + " days out — pitch today, 2–4 weeks is ideal" : "Release is " + daysTo + " days out — too late to pitch this song")});
+    }
+    var hype = ["amazing","incredible","unique","journey","passion","heartfelt"].filter(function(w){ return new RegExp("\\b" + w + "\\b", "i").test(note); });
+    if(hype.length) flags.push({ok: false, text: "Note uses vague hype words (" + hype.join(", ") + ") — swap each for a fact"});
+    if(chipState.cultures.length === 3) flags.push({ok: true, text: "3 cultures picked — Spotify's guide says up to 3; if your pitch screen only takes 2, drop the weakest"});
+    return flags;
+  }
+  function buildPitchOut(){
+    var note = tightenText(noteEl.value.trim());
+    var rel = parseDate($("releaseDate").value);
+    var daysTo = rel ? Math.round((rel - today()) / 86400000) : null;
+    var rec = spotifyRecording();
+    var rows = [
+      ["Song", (val("artistName") || "—") + " — " + (val("songTitle") || "—")],
+      ["Release date", rel ? fmt(rel) + " · pitch by " + fmt(addDays(rel, -7)) : "—"],
+      ["Main genre", val("mainGenre") || "—"],
+      ["Subgenres (up to 3)", list(chipState.subgenres)],
+      ["Moods (up to 2)", list(chipState.moods)],
+      ["Song styles (up to 2)", list(chipState.styles)],
+      ["Music cultures (up to 3)", list(chipState.cultures)],
+      ["Language of lyrics", val("langLyrics") || "—"],
+      ["Instruments", list(chipState.instruments)],
+      ["Hometown", val("cityHome") || "—"],
+      ["Based in", val("cityBase") || "—"],
+      ["City associated with", val("cityAssoc") || "—"],
+      ["Cover?", rec.cover],
+      ["Remix?", rec.remix],
+      ["Instrumental?", rec.instr],
+      ["Recorded", rec.rec]
+    ];
+    var flags = pitchFlags(note, daysTo);
+    var html = "";
+    html += '<div class="po-block"><h3>Pitch note — paste into Spotify&rsquo;s description box (' + note.length + '/500)</h3><div class="po-note">' + escapeHtml(note || "— (not written yet — never leave this blank)") + '</div><div class="note-actions"><button type="button" class="btn primary" id="copyPitchNoteBtn">Copy the pitch note</button></div></div>';
+    html += '<div class="po-block"><h3>Enter in Spotify for Artists — Music → Upcoming → Pitch a song</h3><div class="po-rows">' + rows.map(function(r){ return '<div class="po-row"><b>' + escapeHtml(r[0]) + '</b><span>' + escapeHtml(r[1]) + '</span></div>'; }).join("") + '</div><p class="hint" style="font-size:13px;color:var(--muted);margin:10px 0 0">Spotify doesn&rsquo;t ask about explicit lyrics in the pitch form — your distributor holds that. A field showing “—” still needs filling in above.</p></div>';
+    html += '<div class="po-block"><h3>Quality check</h3><ul class="po-flags">' + flags.map(function(f){ return '<li class="' + (f.ok ? "good" : "warn") + '">' + (f.ok ? "✓ " : "! ") + escapeHtml(f.text) + '</li>'; }).join("") + '</ul></div>';
+    return { html: html, note: note };
+  }
+  function renderPitchOut(){
+    var out = buildPitchOut();
+    $("pitchOut").innerHTML = out.html;
+    var btn = $("copyPitchNoteBtn");
+    if(btn) btn.addEventListener("click", function(){ if(out.note) copyText(out.note, this); });
+  }
+  function showPitchOut(scroll){
+    renderPitchOut();
+    $("pitchOutCard").style.display = "block";
+    if(scroll) $("pitchOutCard").scrollIntoView({ behavior: "smooth" });
+  }
+  on($("pitchBtn"), "click", function(){ showPitchOut(true); });
   /* ---------- Google Form submission (backend) ----------
      Answers POST straight to the Google Form's formResponse endpoint, so they
      land in that form's responses. Field IDs read from the live form:
@@ -792,7 +964,9 @@
     add("entry.986309359", chipState.subgenres.join(", "));   /* Subgenres — up to 3 */
     add("entry.1211331590", chipState.moods.join(", "));      /* Moods — up to 2 */
     add("entry.344958771", chipState.styles.join(", "));     /* Song styles — up to 2 */
-    add("entry.1767262220", chipState.cultures.join(", "));    /* Music cultures / language */
+    var cult = chipState.cultures.join(", ");                  /* Music cultures / language */
+    if(val("langLyrics")) cult = (cult ? cult + "; " : "") + "Language: " + val("langLyrics");
+    add("entry.1767262220", cult);
     add("entry.2093504250", chipState.instruments.join(", ")); /* Instruments featured */
     add("entry.721119866", googleRecordingType());         /* Recording type */
     add("entry.1206335348", pillState.explicit || "");      /* Is the song explicit? */
@@ -820,7 +994,8 @@
         sending = false; submitted = true; btn.disabled = false; btn.textContent = "Submitted ✓";
         var gaps = qualityGaps();
         var extra = gaps.length ? " One more look — these would make it stronger next time: " + gaps.join("; ") + "." : " Everything on the checklist is ticked.";
-        showDone("<b>Submitted — thank you.</b> Your answers went straight into the pitch form's responses, with your pitch note tightened to " + noteEl.value.trim().length + " characters. They'll be picked up from there, tightened, and pitched to Spotify." + extra);
+        showDone("<b>Submitted — thank you.</b> Your answers went straight into the pitch form's responses, with your pitch note tightened to " + noteEl.value.trim().length + " characters. Your Spotify-ready pitch is below — copy the note and work down the field list." + extra);
+        showPitchOut(true);
       })
       .catch(function(){
         sending = false; btn.disabled = false; btn.textContent = "Submit my answers";
@@ -845,9 +1020,10 @@
     var anyInput = val("artistName") || val("songTitle") || noteEl.value.trim();
     $("sheetPreview").textContent = anyInput ? buildSheet() : "Start filling the form and your summary appears here.";
     renderChecks();
+    if($("pitchOutCard").style.display !== "none"){ renderPitchOut(); }
     if(submitted){ submitted = false; var sb = $("submitBtn"); if(sb) sb.textContent = "Submit my answers"; }
   }
-  ["artistName","songTitle","mainGenre","cityHome","cityBase","cityAssoc","originalWork","contactName"].forEach(function(id){
+  ["artistName","songTitle","mainGenre","cityHome","cityBase","cityAssoc","originalWork","contactName","langLyrics"].forEach(function(id){
     on($(id), "input", refresh); on($(id), "change", refresh);
   });
   on($("copySheetBtn"), "click", function(){ copyText(buildSheet(), this); });
@@ -862,6 +1038,7 @@
   });
 
   renderDateNote();
+  renderSubgenres();
   refresh();
 })();
 </script>
