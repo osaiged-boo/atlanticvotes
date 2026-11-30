@@ -81,11 +81,9 @@
   .rule-chip b{color:var(--green);font-weight:700;white-space:nowrap}
 
   /* ---------- Layout ---------- */
-  .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:26px;align-items:start}
+  .wrap{max-width:1120px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-items:start}
   @media (max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
   .col-main{display:flex;flex-direction:column;gap:20px;min-width:0}
-  .col-side{position:sticky;top:18px;display:flex;flex-direction:column;gap:18px}
-  @media (max-width:960px){.col-side{position:static}}
 
   /* ---------- Cards / steps ---------- */
   .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px 22px}
@@ -154,7 +152,6 @@
   .meter{height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:9px}
   .meter>i{display:block;height:100%;background:var(--green);width:0%;transition:width .2s}
   .meter>i.over{background:var(--red)}
-  .note-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
   .btn{border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;border:1.5px solid transparent;transition:transform .1s}
   .btn:active{transform:scale(.98)}
   .btn.primary{background:var(--green);color:#06130a;border-color:var(--green)}
@@ -163,22 +160,8 @@
   .btn.small{padding:8px 13px;font-size:13.5px}
   #editedFlag{display:none;font-size:13px;color:var(--amber-ink);background:var(--amber-bg);border:1px solid var(--amber-line);border-radius:8px;padding:7px 11px;margin-top:10px}
 
-  /* ---------- Side panel ---------- */
-  .side-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-  .side-card h3{font-size:18px;margin-bottom:4px}
-  .side-card .sub{font-size:13.5px;color:var(--muted);margin:0 0 12px}
-  #sheetPreview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:440px;overflow:auto;margin:0}
-  .side-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
-  .side-actions .btn{width:100%;text-align:center}
-  #copyToast{display:none;font-size:13.5px;font-weight:600;color:var(--green-deep);text-align:center;margin-top:9px}
 
   /* ---------- Submit step ---------- */
-  .checks{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-  .checks li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;color:var(--ink-2)}
-  .checks li .mark{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:1px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
-  .checks li.pass .mark{background:var(--green);border-color:var(--green);color:#07130a}
-  .checks li.pass{color:var(--ink)}
-  .checks li.miss .mark{background:var(--red-soft);border-color:var(--red);color:var(--red)}
   #submitDone{display:none;border:1px solid var(--green);background:var(--green-soft);border-radius:10px;padding:13px 15px;font-size:14.5px;margin-top:14px}
   #submitDone b{display:block;margin-bottom:2px}
   #submitWarn{display:none;border:1px solid var(--amber-line);background:var(--amber-bg);color:var(--amber-ink);border-radius:10px;padding:13px 15px;font-size:14.5px;margin-top:14px}
@@ -187,20 +170,6 @@
   .submit-actions .btn{flex:1;min-width:180px;text-align:center}
   #submitBtn:disabled{opacity:.6;cursor:wait}
 
-  /* ---------- Pitch output ---------- */
-  .po-block{margin-top:18px}
-  .po-block:first-child{margin-top:6px}
-  .po-block h3{font-size:16px;margin:0 0 8px}
-  .po-note{background:var(--bg);border:1.5px solid var(--green);border-radius:10px;padding:13px 15px;font-size:15.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-  .po-rows{display:flex;flex-direction:column}
-  .po-row{display:grid;grid-template-columns:170px 1fr;gap:10px;font-size:14.5px;padding:7px 0;border-bottom:1px solid var(--line)}
-  @media (max-width:560px){.po-row{grid-template-columns:1fr;gap:1px;padding:8px 0}}
-  .po-row b{font-weight:600}
-  .po-row span{color:var(--ink-2)}
-  .po-flags{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .po-flags li{font-size:14.5px}
-  .po-flags li.good{color:var(--green-deep)}
-  .po-flags li.warn{color:var(--amber-ink)}
 
   footer{max-width:1120px;margin:0 auto;padding:0 20px 44px;color:var(--muted);font-size:13px}
 </style>
@@ -215,7 +184,7 @@
     </div>
     <p class="kicker">Spotify for Artists · Editorial Playlist Pitch</p>
     <h1>Fill this in. <em>Pitch on Spotify.</em></h1>
-    <p class="lede">Answer the questions below — each one matches a field in Spotify's own pitch form. When you're done, hit <strong>Submit</strong> at the end: your answers go straight in as a response — no email needed — and you'll have one tightened pitch sheet ready to pitch with in Spotify for Artists, under <strong>Music → Upcoming</strong>.</p>
+    <p class="lede">Answer the questions below — each one matches a field in Spotify's own pitch form. When you're done, hit <strong>Submit</strong> at the end: your answers go straight in as a response — no email needed.</p>
     <div class="rule-strip" aria-label="Key rules">
       <span class="rule-chip"><b>Unreleased only</b> — a live song can't be pitched</span>
       <span class="rule-chip"><b>7+ days</b> before release — earlier is better</span>
@@ -423,10 +392,6 @@
         <textarea id="pitchNote" maxlength="900" placeholder="Your note builds here as you answer above — or type it directly. Never leave it blank."></textarea>
         <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
         <div id="editedFlag">You've edited the note by hand, so the builder has paused. <button type="button" class="btn ghost small" id="rebuildBtn" style="margin-left:6px">Rebuild from my answers</button></div>
-        <div class="note-actions">
-          <button type="button" class="btn primary" id="copyNoteBtn">Copy the pitch note</button>
-          <button type="button" class="btn ghost" id="tightenBtn">Tighten to fit 500</button>
-        </div>
       </div>
     </section>
 
@@ -436,7 +401,7 @@
         <div class="step-num">6</div>
         <div>
           <h2>Send it in</h2>
-          <p>When the essentials below are ticked, press Submit. Your answers go straight into the pitch form's responses — no email app, no account, nothing else to open. Your pitch note is tightened to Spotify's 500-character limit before anything is sent.</p>
+          <p>Fill in the essentials above, then press Submit. Your answers go straight into the pitch form's responses — no email app, no account, nothing else to open. Your pitch note is tightened to Spotify's 500-character limit before anything is sent.</p>
         </div>
       </div>
       <div class="field">
@@ -444,48 +409,20 @@
         <input type="text" id="contactName" placeholder="Name — email or phone" autocomplete="off" />
         <p class="hint">Only so we can follow up if anything in your answers is unclear.</p>
       </div>
-      <ul class="checks" id="checkList"></ul>
       <div class="submit-actions">
         <button type="button" class="btn primary" id="submitBtn">Submit my answers</button>
-        <button type="button" class="btn dark" id="pitchBtn">See my Spotify-ready pitch</button>
-        <button type="button" class="btn ghost" id="emailBtn">Copy the pitch sheet instead</button>
       </div>
       <div id="submitWarn" role="alert"></div>
       <div id="submitDone" role="status"></div>
       <p class="hint" style="font-size:13px;color:var(--muted);margin:12px 0 0">If Submit ever fails on your connection, the same questions are in the <a href="https://docs.google.com/forms/d/e/1FAIpQLScpHvppbxOEV5aouhqrnp99TyCC-0UmiLCnJr-fyf93Okk7iA/viewform" target="_blank" rel="noopener">Google Form</a> — answers there land in the same responses.</p>
     </section>
 
-    <!-- PITCH OUTPUT -->
-    <section class="card" id="pitchOutCard" style="display:none">
-      <div class="step-head">
-        <div class="step-num" style="background:var(--green);color:#07130a">✓</div>
-        <div>
-          <h2>Your Spotify-ready pitch</h2>
-          <p>Copy the note into Spotify for Artists, then work down the field list. Built from your answers above — it updates as you edit them.</p>
-        </div>
-      </div>
-      <div id="pitchOut"></div>
-    </section>
-
   </main>
 
-  <!-- SIDE PANEL -->
-  <aside class="col-side">
-    <div class="side-card">
-      <h3>Your Spotify pitch summary</h3>
-      <p class="sub">Everything above, in one block. Copy it and work through Spotify's pitch form with it — the pitch note at the end pastes straight into Spotify's description box.</p>
-      <pre id="sheetPreview">Start filling the form and your summary appears here.</pre>
-      <div class="side-actions">
-        <button type="button" class="btn primary" id="copySheetBtn">Copy the summary</button>
-        <button type="button" class="btn dark" id="downloadBtn">Download as a text file</button>
-      </div>
-      <p id="copyToast">Copied — ready to paste.</p>
-    </div>
-  </aside>
 </div>
 
 <footer>
-  Atlantic Votes · Based on Spotify's official pitching guidance. Pitching is free and never guarantees a playlist placement — anyone charging for one is a red flag. Nothing you type is kept on this page — your answers are only sent when you press Submit, so submit (or copy the summary) before you close it.
+  Atlantic Votes · Based on Spotify's official pitching guidance. Pitching is free and never guarantees a playlist placement — anyone charging for one is a red flag. Nothing you type is kept on this page — your answers are only sent when you press Submit, so submit before you close it.
 </footer>
 
 <script>
@@ -683,31 +620,7 @@
     var t = tightenText(noteEl.value);
     if(t !== noteEl.value){ noteEl.value = t; updateNote(false); }
   }
-  on($("tightenBtn"), "click", tightenNote);
 
-  /* ---------- Copy helpers ---------- */
-  function copyText(text, btn, cb){
-    function done(ok){
-      if(ok){
-        var toast = $("copyToast"); toast.style.display = "block";
-        setTimeout(function(){ toast.style.display = "none"; }, 2600);
-        if(btn){ var old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(function(){ btn.textContent = old; }, 2000); }
-      }
-      if(cb) cb(ok);
-    }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ fallback(); });
-    } else fallback();
-    function fallback(){
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      var ok = false;
-      try { ok = document.execCommand("copy"); } catch(e){}
-      document.body.removeChild(ta); done(ok);
-    }
-  }
-  on($("copyNoteBtn"), "click", function(){ if(noteEl.value.trim()) copyText(noteEl.value.trim(), this); });
 
   /* ---------- Dates ---------- */
   function parseDate(v){ if(!v) return null; var p = v.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
@@ -743,85 +656,7 @@
   /* ---------- Summary ---------- */
   function val(id){ var el = $(id); return el ? el.value.trim() : ""; }
   function list(arr){ return arr.length ? arr.join(", ") : "—"; }
-  function buildSheet(){
-    var rel = parseDate($("releaseDate").value);
-    var lines = [];
-    lines.push("SPOTIFY PITCH SUMMARY");
-    lines.push("Pitch at: Spotify for Artists → Music → Upcoming → select the song → Pitch a song");
-    lines.push("");
-    lines.push("SONG");
-    lines.push("Artist: " + (val("artistName") || "—"));
-    lines.push("Song: " + (val("songTitle") || "—"));
-    if(rel){
-      lines.push("Release date: " + fmt(rel));
-      lines.push("Pitch by: " + fmt(addDays(rel,-7)) + " at the latest (7 days before release)");
-    } else {
-      lines.push("Release date: —");
-    }
-    lines.push("");
-    lines.push("LOCATION");
-    lines.push("Hometown: " + (val("cityHome") || "—"));
-    lines.push("Based in: " + (val("cityBase") || "—"));
-    lines.push("City associated with: " + (val("cityAssoc") || "—"));
-    lines.push("");
-    lines.push("SOUND");
-    lines.push("Main genre: " + (val("mainGenre") || "—"));
-    lines.push("Subgenres (max 3): " + list(chipState.subgenres));
-    lines.push("Moods (max 2): " + list(chipState.moods));
-    lines.push("Song styles (max 2): " + list(chipState.styles));
-    lines.push("Music cultures (max 3): " + list(chipState.cultures));
-    lines.push("Language of lyrics: " + (val("langLyrics") || "—"));
-    lines.push("Instruments: " + list(chipState.instruments));
-    lines.push("");
-    lines.push("RECORDING");
-    lines.push("Type: " + (pillState.recKind || "—"));
-    lines.push("Recording: " + (pillState.recSetting || "—"));
-    if(val("originalWork")) lines.push("Original work: " + val("originalWork"));
-    lines.push("Explicit: " + (pillState.explicit || "—"));
-    lines.push("");
-    var note = noteEl.value.trim();
-    lines.push("PITCH NOTE — paste into Spotify's description box (" + note.length + "/500 characters)");
-    lines.push(note || "— (not written yet — never leave this blank)");
-    lines.push("");
-    var checks = getChecks();
-    var passed = checks.filter(function(c){ return c.ok; }).length;
-    lines.push("READY CHECK — " + passed + "/" + checks.length + " complete");
-    checks.forEach(function(c){ lines.push((c.ok ? "[x] " : "[ ] ") + c.label); });
-    return lines.join("\n");
-  }
   /* ---------- Readiness checks & submit ---------- */
-  function getChecks(){
-    var rel = parseDate($("releaseDate").value);
-    var daysTo = rel ? Math.round((rel - today()) / 86400000) : null;
-    var note = noteEl.value.trim();
-    return [
-      { ok: !!(val("artistName") && val("songTitle")), label: "Artist name and song title filled in" },
-      { ok: !!rel && daysTo >= 7, label: rel ? (daysTo >= 7 ? "Release date gives at least 7 days to pitch" : "Release date is too close — pitching needs 7+ days before release") : "Release date chosen (7+ days out)" },
-      { ok: !!(val("cityHome") && val("cityBase") && val("cityAssoc")), label: "All three cities filled in" },
-      { ok: !!val("mainGenre"), label: "Main genre chosen" },
-      { ok: chipState.subgenres.length >= 1, label: "At least one subgenre picked" },
-      { ok: chipState.moods.length >= 1 && chipState.styles.length >= 1, label: "At least one mood and one song style picked" },
-      { ok: chipState.cultures.length >= 1 || !!val("langLyrics"), label: "Music culture / language picked" },
-      { ok: !!(val("bSound") && val("bStory")), label: "Sound and story written (Step 5, questions 1 and 3)" },
-      { ok: note.length > 0 && note.length <= 500, label: note.length > 500 ? "Pitch note is over 500 characters — Submit will tighten it" : "Pitch note written and within 500 characters" },
-      { ok: !!val("bFans") || /fans of/i.test(note), label: "Similar artists named (\"for fans of…\")" },
-      { ok: !!val("bPromo") || noteEdited, label: "Release plans included (video, radio, shows, last single's numbers)" }
-    ];
-  }
-  function renderChecks(){
-    var list = $("checkList");
-    if(!list) return;
-    list.innerHTML = "";
-    getChecks().forEach(function(c){
-      var li = document.createElement("li");
-      li.className = c.ok ? "pass" : "miss";
-      var mark = document.createElement("span");
-      mark.className = "mark"; mark.textContent = c.ok ? "✓" : "!";
-      li.appendChild(mark);
-      li.appendChild(document.createTextNode(c.label));
-      list.appendChild(li);
-    });
-  }
   function missingRequired(){
     var miss = [];
     if(!(val("artistName") && val("songTitle"))) miss.push("artist name and song title (Step 1)");
@@ -848,11 +683,8 @@
     $("submitWarn").style.display = "none";
     d.scrollIntoView({ behavior:"smooth", block:"nearest" });
   }
-  function qualityGaps(){
-    return getChecks().filter(function(c){ return !c.ok; }).map(function(c){ return c.label; });
-  }
   function gate(){
-    tightenNote(); renderChecks();
+    tightenNote();
     var miss = missingRequired();
     if(miss.length){
       showWarn("<b>Not ready to submit yet.</b> Still missing: " + miss.join("; ") + ". Fill those in and submit again — an incomplete pitch can't be submitted.");
@@ -860,76 +692,6 @@
     }
     return true;
   }
-  /* ---------- Spotify-ready pitch output ----------
-     Built client-side from the answers above. The note is the tightened
-     ≤500-character text; the field list is exactly what Spotify for Artists
-     asks for (Music → Upcoming → Pitch a song). */
-  function escapeHtml(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-  function spotifyRecording(){
-    return {
-      cover: pillState.recKind === "Cover" ? "Yes" : "No",
-      remix: pillState.recKind === "Remix" ? "Yes" : "No",
-      instr: pillState.recKind === "Instrumental" ? "Yes" : "No",
-      rec: pillState.recSetting === "Live recording" ? "Live" : (pillState.recSetting === "Studio recording" ? "Studio" : "—")
-    };
-  }
-  function pitchFlags(note, daysTo){
-    var flags = [];
-    flags.push({ok: note.length >= 250, text: note.length >= 250 ? "Pitch note is " + note.length + " characters — good use of the 500" : "Pitch note is only " + note.length + " characters — editors read this first, use more of the 500"});
-    flags.push({ok: !!val("bFans"), text: val("bFans") ? "Similar artists named" : "No similar artists — name 1–2 acts it genuinely sounds like"});
-    flags.push({ok: !!val("bPromo"), text: val("bPromo") ? "Release plans included" : "No release plans — add a video, radio, shows or real numbers"});
-    flags.push({ok: chipState.instruments.length >= 1, text: chipState.instruments.length ? "Instruments tagged" : "No instruments tagged — pick what's actually audible"});
-    flags.push({ok: chipState.cultures.length >= 1 || !!val("langLyrics"), text: (chipState.cultures.length || val("langLyrics")) ? "Culture / language tagged" : "No culture or language tagged"});
-    if(daysTo !== null){
-      flags.push({ok: daysTo >= 14, text: daysTo >= 14 ? "Pitching " + daysTo + " days out — good timing" : (daysTo >= 7 ? "Only " + daysTo + " days out — pitch today, 2–4 weeks is ideal" : "Release is " + daysTo + " days out — too late to pitch this song")});
-    }
-    var hype = ["amazing","incredible","unique","journey","passion","heartfelt"].filter(function(w){ return new RegExp("\\b" + w + "\\b", "i").test(note); });
-    if(hype.length) flags.push({ok: false, text: "Note uses vague hype words (" + hype.join(", ") + ") — swap each for a fact"});
-    if(chipState.cultures.length === 3) flags.push({ok: true, text: "3 cultures picked — Spotify's guide says up to 3; if your pitch screen only takes 2, drop the weakest"});
-    return flags;
-  }
-  function buildPitchOut(){
-    var note = tightenText(noteEl.value.trim());
-    var rel = parseDate($("releaseDate").value);
-    var daysTo = rel ? Math.round((rel - today()) / 86400000) : null;
-    var rec = spotifyRecording();
-    var rows = [
-      ["Song", (val("artistName") || "—") + " — " + (val("songTitle") || "—")],
-      ["Release date", rel ? fmt(rel) + " · pitch by " + fmt(addDays(rel, -7)) : "—"],
-      ["Main genre", val("mainGenre") || "—"],
-      ["Subgenres (up to 3)", list(chipState.subgenres)],
-      ["Moods (up to 2)", list(chipState.moods)],
-      ["Song styles (up to 2)", list(chipState.styles)],
-      ["Music cultures (up to 3)", list(chipState.cultures)],
-      ["Language of lyrics", val("langLyrics") || "—"],
-      ["Instruments", list(chipState.instruments)],
-      ["Hometown", val("cityHome") || "—"],
-      ["Based in", val("cityBase") || "—"],
-      ["City associated with", val("cityAssoc") || "—"],
-      ["Cover?", rec.cover],
-      ["Remix?", rec.remix],
-      ["Instrumental?", rec.instr],
-      ["Recorded", rec.rec]
-    ];
-    var flags = pitchFlags(note, daysTo);
-    var html = "";
-    html += '<div class="po-block"><h3>Pitch note — paste into Spotify&rsquo;s description box (' + note.length + '/500)</h3><div class="po-note">' + escapeHtml(note || "— (not written yet — never leave this blank)") + '</div><div class="note-actions"><button type="button" class="btn primary" id="copyPitchNoteBtn">Copy the pitch note</button></div></div>';
-    html += '<div class="po-block"><h3>Enter in Spotify for Artists — Music → Upcoming → Pitch a song</h3><div class="po-rows">' + rows.map(function(r){ return '<div class="po-row"><b>' + escapeHtml(r[0]) + '</b><span>' + escapeHtml(r[1]) + '</span></div>'; }).join("") + '</div><p class="hint" style="font-size:13px;color:var(--muted);margin:10px 0 0">Spotify doesn&rsquo;t ask about explicit lyrics in the pitch form — your distributor holds that. A field showing “—” still needs filling in above.</p></div>';
-    html += '<div class="po-block"><h3>Quality check</h3><ul class="po-flags">' + flags.map(function(f){ return '<li class="' + (f.ok ? "good" : "warn") + '">' + (f.ok ? "✓ " : "! ") + escapeHtml(f.text) + '</li>'; }).join("") + '</ul></div>';
-    return { html: html, note: note };
-  }
-  function renderPitchOut(){
-    var out = buildPitchOut();
-    $("pitchOut").innerHTML = out.html;
-    var btn = $("copyPitchNoteBtn");
-    if(btn) btn.addEventListener("click", function(){ if(out.note) copyText(out.note, this); });
-  }
-  function showPitchOut(scroll){
-    renderPitchOut();
-    $("pitchOutCard").style.display = "block";
-    if(scroll) $("pitchOutCard").scrollIntoView({ behavior: "smooth" });
-  }
-  on($("pitchBtn"), "click", function(){ showPitchOut(true); });
   /* ---------- Google Form submission (backend) ----------
      Answers POST straight to the Google Form's formResponse endpoint, so they
      land in that form's responses. Field IDs read from the live form:
@@ -992,51 +754,19 @@
     fetch(FORM_RESPONSE_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: buildFormParams().toString() })
       .then(function(){
         sending = false; submitted = true; btn.disabled = false; btn.textContent = "Submitted ✓";
-        var gaps = qualityGaps();
-        var extra = gaps.length ? " One more look — these would make it stronger next time: " + gaps.join("; ") + "." : " Everything on the checklist is ticked.";
-        showDone("<b>Submitted — thank you.</b> Your answers went straight into the pitch form's responses, with your pitch note tightened to " + noteEl.value.trim().length + " characters. Your Spotify-ready pitch is below — copy the note and work down the field list." + extra);
-        showPitchOut(true);
+        showDone("<b>Submitted — thank you.</b> Your answers went straight into the pitch form's responses.");
       })
       .catch(function(){
         sending = false; btn.disabled = false; btn.textContent = "Submit my answers";
-        showWarn("<b>The submission didn't go through</b> — check your connection and press Submit again. If it keeps failing, copy the pitch sheet instead, or use the Google Form link below — answers there land in the same responses.");
+        showWarn("<b>The submission didn't go through</b> — check your connection and press Submit again. If it keeps failing, use the Google Form link below — answers there land in the same responses.");
       });
   });
-  on($("emailBtn"), "click", function(){
-    if(!gate()) return;
-    var btn = this;
-    copyText(buildSheet(), btn, function(ok){
-      if(ok){
-        var gaps = qualityGaps();
-        var extra = gaps.length ? " These would make it stronger: " + gaps.join("; ") + "." : " Everything on the checklist is ticked.";
-        showDone("<b>Pitch sheet copied.</b> Keep it for your records — but still press \"Submit my answers\" above so your answers land in the responses." + extra);
-      } else {
-        showWarn("<b>The copy didn't go through.</b> Use \"Download as a text file\" in the summary panel instead.");
-      }
-    });
-  });
-
   function refresh(){
-    var anyInput = val("artistName") || val("songTitle") || noteEl.value.trim();
-    $("sheetPreview").textContent = anyInput ? buildSheet() : "Start filling the form and your summary appears here.";
-    renderChecks();
-    if($("pitchOutCard").style.display !== "none"){ renderPitchOut(); }
     if(submitted){ submitted = false; var sb = $("submitBtn"); if(sb) sb.textContent = "Submit my answers"; }
   }
   ["artistName","songTitle","mainGenre","cityHome","cityBase","cityAssoc","originalWork","contactName","langLyrics"].forEach(function(id){
     on($(id), "input", refresh); on($(id), "change", refresh);
   });
-  on($("copySheetBtn"), "click", function(){ copyText(buildSheet(), this); });
-  on($("downloadBtn"), "click", function(){
-    var name = (val("songTitle") || "spotify-pitch").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "spotify-pitch";
-    var blob = new Blob([buildSheet()], { type:"text/plain;charset=utf-8" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = name + "-spotify-pitch.txt";
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
-  });
-
   renderDateNote();
   renderSubgenres();
   refresh();
