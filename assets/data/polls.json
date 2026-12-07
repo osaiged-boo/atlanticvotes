@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-02T14:41:20Z",
+  "generated_at": "2026-12-07T14:41:20Z",
   "polls": [
     {
       "jurisdiction": "Federal",
       "label": "FEDERAL",
       "hashtag": "#cdnpoli",
       "pollster": "Liaison Strategies",
-      "date": "2026-11-28",
-      "date_label": "Nov 28, 2026",
+      "date": "2026-12-05",
+      "date_label": "Dec 5, 2026",
       "parties": [
         {
           "label": "Liberal",
-          "pct": 41.0,
+          "pct": 42.0,
           "color": "#d71920"
         },
         {
           "label": "Conservative",
-          "pct": 33.0,
+          "pct": 34.0,
           "color": "#0033ff"
         },
         {
           "label": "NDP",
-          "pct": 15.0,
+          "pct": 13.0,
           "color": "#f26522"
         },
         {
@@ -42,9 +42,23 @@
       ],
       "leader": "Liberal",
       "lead": 8.0,
-      "delta": "Lead down 1 from last Liaison poll",
+      "delta": "Lead unchanged from last Liaison poll",
       "source_url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_46th_Canadian_federal_election",
       "recent": [
+        {
+          "pollster": "Liaison Strategies",
+          "date": "2026-12-05",
+          "date_label": "Dec 5, 2026",
+          "leader": "Liberal",
+          "lead": 8.0
+        },
+        {
+          "pollster": "Abacus Data",
+          "date": "2026-12-02",
+          "date_label": "Dec 2, 2026",
+          "leader": "Liberal",
+          "lead": 9.0
+        },
         {
           "pollster": "Liaison Strategies",
           "date": "2026-11-28",
@@ -58,20 +72,6 @@
           "date_label": "Nov 27, 2026",
           "leader": "Liberal",
           "lead": 15.399999999999999
-        },
-        {
-          "pollster": "Liaison Strategies",
-          "date": "2026-11-21",
-          "date_label": "Nov 21, 2026",
-          "leader": "Liberal",
-          "lead": 9.0
-        },
-        {
-          "pollster": "Nanos Research",
-          "date": "2026-11-20",
-          "date_label": "Nov 20, 2026",
-          "leader": "Liberal",
-          "lead": 15.2
         }
       ]
     },
