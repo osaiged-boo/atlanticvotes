@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-85Y24LC551"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('consent', 'default', {'analytics_storage': 'denied'});
-  gtag('config', 'G-85Y24LC551');
-</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
@@ -91,46 +83,5 @@ a{color:var(--accent)}
     <p><a href="https://atlanticvotes.ca">atlanticvotes.ca</a></p>
   </div>
 </footer>
-<style>
-.av-cookie{position:fixed;left:0;right:0;bottom:0;z-index:200;background:#fff;border-top:1px solid #e2e5e9;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:14px 16px calc(14px + env(safe-area-inset-bottom));font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
-.av-cookie[hidden]{display:none}
-.av-cookie-in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.av-cookie p{margin:0;font-size:14px;line-height:1.5;color:#111;flex:1 1 280px}
-.av-cookie p a{color:#0033ff}
-.av-cookie-btns{display:flex;gap:8px;flex:none}
-.av-cookie button{font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:8px;cursor:pointer}
-.av-cookie-accept{background:#0033ff;color:#fff;border:1px solid #0033ff}
-.av-cookie-decline{background:#fff;color:#111;border:1px solid #c9ced6}
-</style>
-<div class="av-cookie" id="avCookie" hidden role="dialog" aria-label="Cookie consent">
-  <div class="av-cookie-in">
-    <p>Atlantic Votes uses cookies for analytics (Google Analytics) to understand how the site is used. You can accept or decline &mdash; the site works either way. See our <a href="privacy.html">Privacy Policy</a>.</p>
-    <div class="av-cookie-btns">
-      <button type="button" class="av-cookie-accept" id="avCookieAccept">Accept</button>
-      <button type="button" class="av-cookie-decline" id="avCookieDecline">Decline</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  var KEY='av-cookie-choice';
-  var bar=document.getElementById('avCookie');
-  if(!bar) return;
-  var stored=null;
-  try{ stored=localStorage.getItem(KEY); }catch(e){}
-  if(stored==='accepted'){
-    if(typeof gtag==='function'){ gtag('consent','update',{'analytics_storage':'granted'}); }
-  } else if(!stored){
-    bar.hidden=false;
-  }
-  function choose(v){
-    try{ localStorage.setItem(KEY,v); }catch(e){}
-    if(v==='accepted' && typeof gtag==='function'){ gtag('consent','update',{'analytics_storage':'granted'}); }
-    bar.hidden=true;
-  }
-  document.getElementById('avCookieAccept').addEventListener('click',function(){ choose('accepted'); });
-  document.getElementById('avCookieDecline').addEventListener('click',function(){ choose('declined'); });
-})();
-</script>
 </body>
 </html>
