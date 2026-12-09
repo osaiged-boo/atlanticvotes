@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:41:20Z",
+  "generated_at": "2026-12-09T14:41:22Z",
   "polls": [
     {
       "jurisdiction": "Federal",
@@ -53,25 +53,25 @@
           "lead": 8.0
         },
         {
-          "pollster": "Abacus Data",
+          "pollster": "Nanos Research",
+          "date": "2026-12-04",
+          "date_label": "Dec 4, 2026",
+          "leader": "Liberal",
+          "lead": 12.699999999999996
+        },
+        {
+          "pollster": "Ekos",
           "date": "2026-12-02",
           "date_label": "Dec 2, 2026",
           "leader": "Liberal",
+          "lead": 18.299999999999997
+        },
+        {
+          "pollster": "Abacus Data",
+          "date": "2026-12-01",
+          "date_label": "Dec 1, 2026",
+          "leader": "Liberal",
           "lead": 9.0
-        },
-        {
-          "pollster": "Liaison Strategies",
-          "date": "2026-11-28",
-          "date_label": "Nov 28, 2026",
-          "leader": "Liberal",
-          "lead": 8.0
-        },
-        {
-          "pollster": "Nanos Research",
-          "date": "2026-11-27",
-          "date_label": "Nov 27, 2026",
-          "leader": "Liberal",
-          "lead": 15.399999999999999
         }
       ]
     },
