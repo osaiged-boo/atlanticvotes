@@ -22,7 +22,6 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:type" content="website" />
-<script>(function(){try{var p=localStorage.getItem("av-province");var m={pei:"pei.html",ns:"ns.html",nb:"nb.html",nl:"nl.html"};if(p&&m[p]){location.replace(m[p]);}}catch(e){}})();</script>
 <style>
 /* Atlantic Votes — shared chrome. Layout patterns only; no third-party identity. */
 :root{
@@ -103,7 +102,6 @@ a{color:var(--accent)}
 .av-row-title{display:block;font-size:19px;font-weight:800;line-height:1.25}
 .av-row-title .av-chevron{color:var(--accent);margin-left:6px}
 .av-row-desc{display:block;font-size:14px;color:var(--muted);margin-top:3px}
-.av-us-sep{margin:26px 0 12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);max-width:760px}
 /* Footer */
 .site-footer{border-top:1px solid var(--line);background:#fff}
 .footer-in{padding:44px 0 36px}
@@ -202,14 +200,10 @@ a{color:var(--accent)}
     <h2>Election results by province</h2>
     <p class="sub">Official results, live from the source.</p>
     <div class="av-rows">
-      <a class="av-row" href="pei.html" data-province="pei"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">Prince Edward Island<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">April 3, 2023 &middot; PC majority, 22 of 27 seats</span></span></a>
-      <a class="av-row" href="ns.html" data-province="ns"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">Nova Scotia<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">November 26, 2024 &middot; PC majority, 43 of 55 seats</span></span></a>
-      <a class="av-row" href="nb.html" data-province="nb"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">New Brunswick<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">October 21, 2024 &middot; Liberal majority, 31 of 49 seats</span></span></a>
-      <a class="av-row" href="nl.html" data-province="nl"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">Newfoundland and Labrador<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">October 14, 2025 &middot; PC majority, 21 of 40 seats</span></span></a>
-    </div>
-    <div class="av-us-sep">Also live tonight</div>
-    <div class="av-rows">
-      <a class="av-row" href="us-midterms.html"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">US midterm elections<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">November 3, 2026 &middot; Live results from official state sources</span></span></a>
+      <a class="av-row" href="pei.html"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">Prince Edward Island<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">April 3, 2023 &middot; PC majority, 22 of 27 seats</span></span></a>
+      <a class="av-row" href="ns.html"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">Nova Scotia<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">November 26, 2024 &middot; PC majority, 43 of 55 seats</span></span></a>
+      <a class="av-row" href="nb.html"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">New Brunswick<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">October 21, 2024 &middot; Liberal majority, 31 of 49 seats</span></span></a>
+      <a class="av-row" href="nl.html"><span class="av-row-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg></span><span class="av-row-text"><span class="av-row-title">Newfoundland and Labrador<span class="av-chevron">&rsaquo;</span></span><span class="av-row-desc">October 14, 2025 &middot; PC majority, 21 of 40 seats</span></span></a>
     </div>
   </div></section>
 </main>
@@ -322,16 +316,6 @@ onScroll();
   }
   document.getElementById('avCookieAccept').addEventListener('click',function(){ choose('accepted'); });
   document.getElementById('avCookieDecline').addEventListener('click',function(){ choose('declined'); });
-})();
-</script>
-<script>
-(function(){
-  var KEY='av-province';
-  document.querySelectorAll('.av-row[data-province]').forEach(function(row){
-    row.addEventListener('click',function(){
-      try{ localStorage.setItem(KEY,row.getAttribute('data-province')); }catch(e){}
-    });
-  });
 })();
 </script>
 </body>
