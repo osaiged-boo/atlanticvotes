@@ -1,50 +1,52 @@
 {
-  "generated_at": "2026-12-09T14:41:22Z",
+  "generated_at": "2026-12-11T14:41:19Z",
   "polls": [
     {
       "jurisdiction": "Federal",
       "label": "FEDERAL",
       "hashtag": "#cdnpoli",
-      "pollster": "Liaison Strategies",
-      "date": "2026-12-05",
-      "date_label": "Dec 5, 2026",
+      "pollster": "Pallas Data",
+      "date": "2026-12-09",
+      "date_label": "Dec 9, 2026",
       "parties": [
         {
           "label": "Liberal",
-          "pct": 42.0,
+          "pct": 47.0,
           "color": "#d71920"
         },
         {
           "label": "Conservative",
-          "pct": 34.0,
+          "pct": 31.0,
           "color": "#0033ff"
         },
         {
           "label": "NDP",
-          "pct": 13.0,
+          "pct": 11.0,
           "color": "#f26522"
         },
         {
           "label": "Bloc",
-          "pct": 6.0,
+          "pct": 7.0,
           "color": "#00a0d6"
         },
         {
           "label": "Green",
           "pct": 2.0,
           "color": "#3d9b50"
-        },
-        {
-          "label": "PPC",
-          "pct": 2.0,
-          "color": "#6b2d90"
         }
       ],
       "leader": "Liberal",
-      "lead": 8.0,
-      "delta": "Lead unchanged from last Liaison poll",
+      "lead": 16.0,
+      "delta": "Lead up 3 from last Pallas poll",
       "source_url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_46th_Canadian_federal_election",
       "recent": [
+        {
+          "pollster": "Pallas Data",
+          "date": "2026-12-09",
+          "date_label": "Dec 9, 2026",
+          "leader": "Liberal",
+          "lead": 16.0
+        },
         {
           "pollster": "Liaison Strategies",
           "date": "2026-12-05",
@@ -65,13 +67,6 @@
           "date_label": "Dec 2, 2026",
           "leader": "Liberal",
           "lead": 18.299999999999997
-        },
-        {
-          "pollster": "Abacus Data",
-          "date": "2026-12-01",
-          "date_label": "Dec 1, 2026",
-          "leader": "Liberal",
-          "lead": 9.0
         }
       ]
     },
