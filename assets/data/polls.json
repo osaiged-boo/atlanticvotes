@@ -1,45 +1,57 @@
 {
-  "generated_at": "2026-12-11T14:41:19Z",
+  "generated_at": "2026-12-15T14:41:27Z",
   "polls": [
     {
       "jurisdiction": "Federal",
       "label": "FEDERAL",
       "hashtag": "#cdnpoli",
-      "pollster": "Pallas Data",
-      "date": "2026-12-09",
-      "date_label": "Dec 9, 2026",
+      "pollster": "Liaison Strategies",
+      "date": "2026-12-12",
+      "date_label": "Dec 12, 2026",
       "parties": [
         {
           "label": "Liberal",
-          "pct": 47.0,
+          "pct": 42.0,
           "color": "#d71920"
         },
         {
           "label": "Conservative",
-          "pct": 31.0,
+          "pct": 33.0,
           "color": "#0033ff"
         },
         {
           "label": "NDP",
-          "pct": 11.0,
+          "pct": 14.0,
           "color": "#f26522"
         },
         {
           "label": "Bloc",
-          "pct": 7.0,
+          "pct": 6.0,
           "color": "#00a0d6"
         },
         {
           "label": "Green",
           "pct": 2.0,
           "color": "#3d9b50"
+        },
+        {
+          "label": "PPC",
+          "pct": 2.0,
+          "color": "#6b2d90"
         }
       ],
       "leader": "Liberal",
-      "lead": 16.0,
-      "delta": "Lead up 3 from last Pallas poll",
+      "lead": 9.0,
+      "delta": "Lead up 1 from last Liaison poll",
       "source_url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_46th_Canadian_federal_election",
       "recent": [
+        {
+          "pollster": "Liaison Strategies",
+          "date": "2026-12-12",
+          "date_label": "Dec 12, 2026",
+          "leader": "Liberal",
+          "lead": 9.0
+        },
         {
           "pollster": "Pallas Data",
           "date": "2026-12-09",
@@ -60,13 +72,6 @@
           "date_label": "Dec 4, 2026",
           "leader": "Liberal",
           "lead": 12.699999999999996
-        },
-        {
-          "pollster": "Ekos",
-          "date": "2026-12-02",
-          "date_label": "Dec 2, 2026",
-          "leader": "Liberal",
-          "lead": 18.299999999999997
         }
       ]
     },
