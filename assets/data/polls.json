@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:41:27Z",
+  "generated_at": "2026-12-16T14:41:24Z",
   "polls": [
     {
       "jurisdiction": "Federal",
@@ -53,6 +53,13 @@
           "lead": 9.0
         },
         {
+          "pollster": "Nanos Research",
+          "date": "2026-12-11",
+          "date_label": "Dec 11, 2026",
+          "leader": "Liberal",
+          "lead": 12.400000000000002
+        },
+        {
           "pollster": "Pallas Data",
           "date": "2026-12-09",
           "date_label": "Dec 9, 2026",
@@ -65,13 +72,6 @@
           "date_label": "Dec 5, 2026",
           "leader": "Liberal",
           "lead": 8.0
-        },
-        {
-          "pollster": "Nanos Research",
-          "date": "2026-12-04",
-          "date_label": "Dec 4, 2026",
-          "leader": "Liberal",
-          "lead": 12.699999999999996
         }
       ]
     },
