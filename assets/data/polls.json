@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-16T14:41:24Z",
+  "generated_at": "2026-12-19T14:41:20Z",
   "polls": [
     {
       "jurisdiction": "Federal",
       "label": "FEDERAL",
       "hashtag": "#cdnpoli",
-      "pollster": "Liaison Strategies",
-      "date": "2026-12-12",
-      "date_label": "Dec 12, 2026",
+      "pollster": "Angus Reid",
+      "date": "2026-12-14",
+      "date_label": "Dec 14, 2026",
       "parties": [
         {
           "label": "Liberal",
-          "pct": 42.0,
+          "pct": 41.0,
           "color": "#d71920"
         },
         {
@@ -21,30 +21,37 @@
         },
         {
           "label": "NDP",
-          "pct": 14.0,
+          "pct": 13.0,
           "color": "#f26522"
         },
         {
           "label": "Bloc",
-          "pct": 6.0,
+          "pct": 7.0,
           "color": "#00a0d6"
         },
         {
           "label": "Green",
-          "pct": 2.0,
+          "pct": 3.0,
           "color": "#3d9b50"
         },
         {
           "label": "PPC",
-          "pct": 2.0,
+          "pct": 1.0,
           "color": "#6b2d90"
         }
       ],
       "leader": "Liberal",
-      "lead": 9.0,
-      "delta": "Lead up 1 from last Liaison poll",
+      "lead": 8.0,
+      "delta": "Lead down 1 from last Angus Reid poll",
       "source_url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_46th_Canadian_federal_election",
       "recent": [
+        {
+          "pollster": "Angus Reid",
+          "date": "2026-12-14",
+          "date_label": "Dec 14, 2026",
+          "leader": "Liberal",
+          "lead": 8.0
+        },
         {
           "pollster": "Liaison Strategies",
           "date": "2026-12-12",
@@ -65,13 +72,6 @@
           "date_label": "Dec 9, 2026",
           "leader": "Liberal",
           "lead": 16.0
-        },
-        {
-          "pollster": "Liaison Strategies",
-          "date": "2026-12-05",
-          "date_label": "Dec 5, 2026",
-          "leader": "Liberal",
-          "lead": 8.0
         }
       ]
     },
