@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-19T14:41:20Z",
+  "generated_at": "2026-12-21T14:41:29Z",
   "polls": [
     {
       "jurisdiction": "Federal",
       "label": "FEDERAL",
       "hashtag": "#cdnpoli",
-      "pollster": "Angus Reid",
-      "date": "2026-12-14",
-      "date_label": "Dec 14, 2026",
+      "pollster": "Abacus Data",
+      "date": "2026-12-20",
+      "date_label": "Dec 20, 2026",
       "parties": [
         {
           "label": "Liberal",
-          "pct": 41.0,
+          "pct": 43.0,
           "color": "#d71920"
         },
         {
           "label": "Conservative",
-          "pct": 33.0,
+          "pct": 36.0,
           "color": "#0033ff"
         },
         {
           "label": "NDP",
-          "pct": 13.0,
+          "pct": 10.0,
           "color": "#f26522"
         },
         {
           "label": "Bloc",
-          "pct": 7.0,
+          "pct": 8.0,
           "color": "#00a0d6"
         },
         {
@@ -41,10 +41,17 @@
         }
       ],
       "leader": "Liberal",
-      "lead": 8.0,
-      "delta": "Lead down 1 from last Angus Reid poll",
+      "lead": 7.0,
+      "delta": "Lead down 2 from last Abacus poll",
       "source_url": "https://en.wikipedia.org/wiki/Opinion_polling_for_the_46th_Canadian_federal_election",
       "recent": [
+        {
+          "pollster": "Abacus Data",
+          "date": "2026-12-20",
+          "date_label": "Dec 20, 2026",
+          "leader": "Liberal",
+          "lead": 7.0
+        },
         {
           "pollster": "Angus Reid",
           "date": "2026-12-14",
@@ -65,13 +72,6 @@
           "date_label": "Dec 11, 2026",
           "leader": "Liberal",
           "lead": 12.400000000000002
-        },
-        {
-          "pollster": "Pallas Data",
-          "date": "2026-12-09",
-          "date_label": "Dec 9, 2026",
-          "leader": "Liberal",
-          "lead": 16.0
         }
       ]
     },
